@@ -1,0 +1,50 @@
+# Baseline operating points reported in the comparison table.
+# Each entry overrides only the method and the method-specific knob; every
+# other recipe component is held identical to configs/ours_plus.yaml.
+#
+# Usage:
+#   python -m src.train --config configs/baselines.yaml --method noise --seed 0
+#   The CLI reads `defaults`, then overlays the entry under `methods.<name>`.
+
+defaults:
+  backbone: resnet50
+  use_margin_mask: false
+  target_class: 0
+  patch_size: 40
+  stage1_epochs: 5
+  stage2_max_epochs: 25
+  epochs_total: 30
+  stage2_early_stop_wsr: 0.90
+  beta_reg: 0.01
+  margin_tau: 0.95
+  lr: 1.0e-5
+  weight_decay: 1.0e-4
+  freeze_variant: shallow
+
+methods:
+  noise:
+    method: noise
+    knob: 0.8                 # sigma of the fixed Gaussian noise mask
+    alpha: 0.3
+  pattern:
+    method: pattern
+    knob: 0.4                 # intensity of the visible checkerboard logo
+    alpha: 0.3
+  frequency:
+    method: frequency
+    knob: 3.0                 # mid-frequency DCT bin perturbation magnitude
+    alpha: 0.3
+  ewe:
+    method: ewe
+    knob: 0.0                 # EWE uses snnl_lambda below, not a trigger knob
+    alpha: 1.0
+    snnl_lambda: 20.0
+  expw_faithful:
+    method: expw
+    knob: 3.0                 # exponential temperature T for w' = sign(w) * |w|^T
+    alpha: 1.0
+  ours_original:
+    method: spatial
+    use_margin_mask: false
+    alpha: 0.3
+    knob: 0.0

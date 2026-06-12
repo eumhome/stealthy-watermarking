@@ -1,0 +1,31 @@
+# Ours+ : margin-masked two-stage watermark training on ResNet-50
+#
+# This is the finalized operating point reported in the manuscript main results
+# (Table tab:main_results). Identical recipe applied to all baselines via
+# configs/baselines.yaml; only the method, trigger, and embedding loss differ.
+
+method: spatial               # spatial = 40x40 patch trigger in lower-right corner
+backbone: resnet50            # canonical backbone for fair comparison with prior watermarking work
+use_margin_mask: true         # the Ours+ stabilizer (set false for the original two-stage Ours)
+target_class: 0               # MEL
+patch_size: 40
+
+# Two-stage schedule (Stage 1 clean only; Stage 2 joint with margin mask).
+stage1_epochs: 5
+stage2_max_epochs: 25
+epochs_total: 30
+stage2_early_stop_wsr: 0.90   # Stage 2 stops as soon as validation WSR crosses this gate
+
+# Loss weights.
+alpha: 0.2                    # watermark loss weight
+beta_reg: 0.01                # L2 anchor on the classifier weight against its Stage-1 value
+margin_tau: 0.95              # confidence-margin threshold for the watermark gradient mask
+knob: 0.0                     # unused for spatial; kept for protocol uniformity
+
+# Optimizer.
+lr: 1.0e-5
+weight_decay: 1.0e-4
+
+# Stage-2 partial-freeze variant. For ResNet-50 only the layer4 + fc are trainable;
+# the per-backbone freeze maps live in src/backbones.py.
+freeze_variant: shallow

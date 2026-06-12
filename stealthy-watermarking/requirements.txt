@@ -1,0 +1,15 @@
+# Pinned to the versions actually used to produce the reported numbers.
+# The handoff suggested torch 2.8.0 / CUDA 12.8; the experiments were run on
+# torch 2.6.0 / CUDA 12.4 instead. The CUDA-versioned wheel (+cu124) must
+# match the local CUDA runtime; substitute the +cuXXX suffix as appropriate
+# or remove it for a CPU-only install.
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.0.2
+scipy==1.13.1
+scikit-image==0.24.0
+Pillow==11.3.0
+pandas==2.3.3
+pyyaml==6.0.3
+lpips==0.1.4
+tqdm==4.68.2
